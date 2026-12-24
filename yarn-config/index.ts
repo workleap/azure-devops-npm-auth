@@ -54,7 +54,7 @@ class YarnConfig extends YamlConfig {
 
   setRegistryAuthToken(registry: string, token: string) {
     const registryUrl = url.parse(registry);
-    const registryKey: string = `${registryUrl.hostname}${registryUrl.pathname}`;
+    const registryKey: string = `//${registryUrl.hostname}${registryUrl.pathname}`;
     this.set('npmRegistries', {
       ...(typeof this.get('npmRegistries') === 'object' ? this.get('npmRegistries') as YamlSettings : {}),
       [registryKey]: {
